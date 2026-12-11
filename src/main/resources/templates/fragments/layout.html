@@ -8,10 +8,31 @@
 <nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-primary">
     <div class="container">
         <a class="navbar-brand" th:href="@{/}">Doctor Appointment System</a>
-        <div class="navbar-nav">
+
+        <div class="navbar-nav me-auto">
             <a class="nav-link" th:href="@{/}">Home</a>
             <a class="nav-link" th:href="@{/doctors}">Doctors</a>
-            <a class="nav-link" th:href="@{/practice-form}">Practice Form</a>
+            <a class="nav-link" th:href="@{/specialties}">Specialties</a>
+
+            <a class="nav-link" th:if="${currentUser != null and currentUser.admin}"
+               th:href="@{/admin/specialties}">Manage Specialties</a>
+            <a class="nav-link" th:if="${currentUser != null and currentUser.admin}"
+               th:href="@{/admin/symptoms}">Manage Symptoms</a>
+        </div>
+
+        <div class="navbar-nav align-items-lg-center">
+            <th:block th:if="${currentUser == null}">
+                <a class="nav-link" th:href="@{/login}">Log in</a>
+                <a class="nav-link" th:href="@{/register}">Register</a>
+            </th:block>
+
+            <th:block th:if="${currentUser != null}">
+                <span class="navbar-text me-3"
+                      th:text="${currentUser.name} + ' (' + ${currentUser.role} + ')'">Name (ROLE)</span>
+                <form th:action="@{/logout}" method="post" class="d-inline">
+                    <button type="submit" class="btn btn-sm btn-outline-light">Log out</button>
+                </form>
+            </th:block>
         </div>
     </div>
 </nav>
@@ -19,6 +40,13 @@
 <footer th:fragment="footer" class="text-center text-muted py-3 mt-5 border-top">
     <small>This system helps prioritize patients. It does not diagnose.</small>
 </footer>
+
+<div th:fragment="flash">
+    <div class="container mt-3">
+        <div th:if="${success}" class="alert alert-success" th:text="${success}">Success</div>
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}">Error</div>
+    </div>
+</div>
 
 </body>
 </html>

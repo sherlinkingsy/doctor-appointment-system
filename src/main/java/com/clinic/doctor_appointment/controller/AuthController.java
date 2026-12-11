@@ -20,6 +20,10 @@ public class AuthController {
     public AuthController(UserService userService) {
         this.userService = userService;
     }
+    @GetMapping("/login")
+    public String showLogin() {
+        return "login";
+    }
 
     @GetMapping("/register")
     public String showRegister(Model model) {
@@ -52,7 +56,7 @@ public class AuthController {
             return "register";
         }
 
-        redirectAttributes.addFlashAttribute("success", "Account created successfully.");
-        return "redirect:/";
+        redirectAttributes.addFlashAttribute("success", "Account created. Please log in.");
+        return "redirect:/login";
     }
 }
